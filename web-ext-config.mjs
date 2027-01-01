@@ -1,8 +1,11 @@
-module.exports = {
+export default {
   ignoreFiles: [
     'test/',
     'src/',
-    'package*'
+    'package*',
+    '*.config.js',
+    'web-ext-config.mjs',
+    '*.md'
   ],
   artifactsDir: 'artifacts',
   build: {

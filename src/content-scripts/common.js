@@ -5,7 +5,8 @@ ratingTemplate.className = 'film-rating';
 
 export function setupRatings({
   itemSelectors = [],
-  getTitle = () => null
+  getTitle = () => null,
+  getKind = () => undefined
 } = {}) {
   const itemSelector = itemSelectors.map(selector => `${selector}:not([data-rating])`).join(',');
 
@@ -56,7 +57,7 @@ export function setupRatings({
 
   async function addRating(item) {
     const title = getTitle(item);
-    const rating = await getRating(title);
+    const rating = await getRating(title, getKind(item));
 
     if (rating) {
       addRatingToDOM(item, rating);
@@ -64,12 +65,12 @@ export function setupRatings({
   }
 }
 
-async function getRating(title) {
+async function getRating(title, kind) {
   if (!title) {
     return;
   }
 
-  const rating = await browser.runtime.sendMessage({ type: 'getRating', title });
+  const rating = await browser.runtime.sendMessage({ type: 'getRating', title, kind });
 
   return rating;
 }
@@ -82,6 +83,11 @@ async function getRating(title) {
 function addRatingToDOM(item, rating) {
   const node = ratingTemplate.cloneNode();
   node.innerText = rating;
+
+  // the rating is positioned absolutely within the item
+  if (getComputedStyle(item).position === 'static') {
+    item.style.position = 'relative';
+  }
 
   item.appendChild(node);
   item.setAttribute('data-rating', rating);

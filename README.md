@@ -1,6 +1,6 @@
 # film-ratings
 
-A web browser extension which displays FilmWeb ratings on HBO Go and Netflix.
+A web browser extension which displays FilmWeb ratings on HBO Max and Netflix.
 
 ## Installation
 
@@ -13,20 +13,22 @@ npm run build
 
 ## Development
 
-Use [npm](https://www.npmjs.com/) to install dependencies and build project locally.
+You need [Node.js](https://nodejs.org/) 22.22 or newer. Install dependencies, then lint, test and build the project:
 
 ```sh
 npm install
-npm run build
+npm run all
 ```
+
+The build output is in `dist`, and the package ready for upload to the stores in `artifacts`. Run `npm run lint:ext` to validate the extension against the rules of Firefox Add-Ons.
 
 ### Chrome
 
-Use _load unpacked extension_ option available in [chrome://extensions](chrome://extensions) tab. Rebuild and refresh extension after code changes.
+Use _load unpacked extension_ option available in [chrome://extensions](chrome://extensions) tab and select the project directory. Chrome 121 or newer is required. Rebuild and refresh extension after code changes.
 
 ### Firefox
 
-Run `npm start` to test extension locally with [`web-ext`](https://github.com/mozilla/web-ext).
+Run `npm start` to test extension locally with [`web-ext`](https://github.com/mozilla/web-ext). Firefox 140 or newer is required.
 
 ## Contributing
 
@@ -36,4 +38,4 @@ Please make sure to update tests as appropriate.
 
 ## License
 
-[MIT](https://choosealicense.com/licenses/mit/)
+[MIT](./LICENSE)
