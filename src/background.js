@@ -1,6 +1,6 @@
 import browser from 'webextension-polyfill';
 
-import { getFilmWebRating } from './filmweb';
+import { getFilmWebRating } from './filmweb.js';
 
 browser.runtime.onMessage.addListener(fetchRating);
 

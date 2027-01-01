@@ -1,4 +1,4 @@
-import { setupRatings } from './common';
+import { setupRatings } from './common.js';
 
 const itemSelectors = [
   '.shelf-item:not(.showall-item):not(.placeholder)',

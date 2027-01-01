@@ -1,13 +1,25 @@
 {
-  "manifest_version": 2,
+  "manifest_version": 3,
   "name": "film-ratings",
   "description": "Displays FilmWeb ratings on HBO Go and Netflix.",
   "version": "0.2.0",
   "author": "Maciej Barelkowski <maciejbarel@gmail.com>",
+  "minimum_chrome_version": "121",
+  "browser_specific_settings": {
+    "gecko": {
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "websiteContent"
+        ]
+      }
+    }
+  },
   "icons": {
     "128": "assets/icon128.png"
   },
   "background": {
+    "service_worker": "dist/background.js",
     "scripts": [
       "dist/background.js"
     ]
@@ -37,7 +49,9 @@
     }
   ],
   "permissions": [
-    "storage",
-    "https://www.filmweb.pl/search*"
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.filmweb.pl/api/*"
   ]
 }
