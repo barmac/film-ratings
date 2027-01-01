@@ -9,8 +9,20 @@ const itemSelectors = [
   '[data-testid*="continue-watching"] a[data-testid$="_tile"]'
 ].map(selector => `${selector} [data-testid$="_tileImage"]`);
 
-setupRatings({ itemSelectors, getTitle });
+setupRatings({ itemSelectors, getTitle, getKind });
 
 function getTitle(item) {
   return parseTitle(item.closest('a').getAttribute('aria-label'));
+}
+
+function getKind(item) {
+  const { pathname } = item.closest('a');
+
+  if (pathname.includes('/movie/')) {
+    return 'film';
+  }
+
+  if (pathname.includes('/show/')) {
+    return 'series';
+  }
 }

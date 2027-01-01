@@ -2,18 +2,24 @@ const API_URL = 'https://www.filmweb.pl/api/v1';
 
 const SEARCH_LIMIT = 6;
 
-const RATED_TYPES = [ 'film', 'serial', 'tvshow' ];
+const TYPES_BY_KIND = {
+  film: [ 'film' ],
+  series: [ 'serial', 'tvshow' ]
+};
+
+const RATED_TYPES = Object.values(TYPES_BY_KIND).flat();
 
 /**
  * Get FilmWeb rating of a film or a series with given title.
  *
  * @param {string} title
+ * @param {'film'|'series'} [kind] used to tell apart same titles
  *
  * @return {Promise<string|null>}
  */
-export async function getFilmWebRating(title) {
+export async function getFilmWebRating(title, kind) {
   try {
-    const ids = await findIds(title);
+    const ids = await findIds(title, kind);
     const ratings = (await Promise.all(ids.map(fetchRating))).filter(isRated);
 
     if (!ratings.length) {
@@ -31,18 +37,21 @@ export async function getFilmWebRating(title) {
   return null;
 }
 
-async function findIds(title) {
+async function findIds(title, kind) {
   const query = encodeURIComponent(title);
   const result = await fetchJSON(`${API_URL}/live/search?query=${query}&pageSize=${SEARCH_LIMIT}`);
 
   // the search is fuzzy and returns unrelated hits if there is no match
   const expectedTitle = normalizeTitle(title);
 
-  return (result?.searchHits || [])
-    .filter(({ type, matchedTitle }) => {
-      return RATED_TYPES.includes(type) && normalizeTitle(matchedTitle) === expectedTitle;
-    })
-    .map(({ id }) => id);
+  const matches = (result?.searchHits || []).filter(({ type, matchedTitle }) => {
+    return RATED_TYPES.includes(type) && normalizeTitle(matchedTitle) === expectedTitle;
+  });
+
+  const sameKind = matches.filter(({ type }) => TYPES_BY_KIND[kind]?.includes(type));
+
+  // FilmWeb may classify a title differently, so the kind is only a preference
+  return (sameKind.length ? sameKind : matches).map(({ id }) => id);
 }
 
 /**

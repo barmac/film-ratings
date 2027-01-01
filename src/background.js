@@ -9,34 +9,37 @@ async function fetchRating(message) {
     return;
   }
 
-  const { title } = message;
+  const { title, kind } = message;
 
-  let rating = await getSavedRating(title);
+  // same title can be used by a film and a series
+  const key = kind ? `${kind}:${title}` : title;
+
+  let rating = await getSavedRating(key);
 
   if (rating) {
     return rating;
   }
 
-  rating = await getFilmWebRating(title);
+  rating = await getFilmWebRating(title, kind);
 
   if (rating) {
-    await saveRating(title, rating);
+    await saveRating(key, rating);
   }
 
   return rating;
 }
 
-async function getSavedRating(title) {
+async function getSavedRating(key) {
   let data;
   try {
-    data = await browser.storage.local.get(title);
-    return data && data[title] && data[title].rating;
+    data = await browser.storage.local.get(key);
+    return data && data[key] && data[key].rating;
   } catch (error) {
     console.error('unable to get rating: ', error);
     return null;
   }
 }
 
-function saveRating(title, rating) {
-  return browser.storage.local.set({ [title]: { rating } });
+function saveRating(key, rating) {
+  return browser.storage.local.set({ [key]: { rating } });
 }

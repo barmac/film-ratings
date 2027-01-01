@@ -72,6 +72,23 @@ describe('background', function() {
   });
 
 
+  it('should save ratings of film and series separately', async function() {
+
+    // given
+    store = { 'series:Titanic': { rating: '9.1' } };
+
+    // when
+    const rating = await handleMessage({ type: 'getRating', title: 'Titanic', kind: 'film' });
+
+    // then
+    assert.strictEqual(rating, '7.3');
+    assert.deepStrictEqual(store, {
+      'series:Titanic': { rating: '9.1' },
+      'film:Titanic': { rating: '7.3' }
+    });
+  });
+
+
   it('should ignore unknown messages', async function() {
 
     // when

@@ -69,6 +69,50 @@ describe('filmweb', function() {
   });
 
 
+  describe('same title of film and series', function() {
+
+    const searchHits = [
+      { id: 30571, type: 'film', matchedTitle: 'Harry Potter' },
+      { id: 10033772, type: 'serial', matchedTitle: 'Harry Potter' }
+    ];
+
+    const film = { rate: 7.5, count: 500000 };
+    const series = { rate: 8.1, count: 100 };
+
+
+    it('should return rating of given kind', async function() {
+
+      // given
+      fetch = stubFilmWeb({ searchHits, ratings: { 30571: film, 10033772: series } });
+
+      // then
+      assert.strictEqual(await getFilmWebRating('Harry Potter', 'series'), '8.1');
+      assert.strictEqual(await getFilmWebRating('Harry Potter', 'film'), '7.5');
+    });
+
+
+    it('should not use rating of other kind if not rated', async function() {
+
+      // given
+      fetch = stubFilmWeb({ searchHits, ratings: { 30571: film } });
+
+      // then
+      assert.strictEqual(await getFilmWebRating('Harry Potter', 'series'), null);
+    });
+
+
+    it('should use other kind if it is the only match', async function() {
+
+      // given
+      fetch = stubFilmWeb({ searchHits: searchHits.slice(0, 1), ratings: { 30571: film } });
+
+      // then
+      assert.strictEqual(await getFilmWebRating('Harry Potter', 'series'), '7.5');
+    });
+
+  });
+
+
   it('should ignore case, punctuation and diacritics', async function() {
 
     // given
