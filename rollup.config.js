@@ -10,7 +10,7 @@ export default [
       ]
     })
   ]),
-  createConfig('src/content-scripts/hboGo.js', 'dist/hboGo.js'),
+  createConfig('src/content-scripts/hboMax.js', 'dist/hboMax.js'),
   createConfig('src/content-scripts/netflix.js', 'dist/netflix.js')
 ];
 

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "film-ratings",
-  "description": "Displays FilmWeb ratings on HBO Go and Netflix.",
+  "description": "Displays FilmWeb ratings on HBO Max and Netflix.",
   "version": "0.2.0",
   "author": "Maciej Barelkowski <maciejbarel@gmail.com>",
   "minimum_chrome_version": "121",
@@ -27,10 +27,10 @@
   "content_scripts": [
     {
       "matches": [
-        "https://hbogo.pl/*"
+        "https://www.hbomax.com/*"
       ],
       "js": [
-        "dist/hboGo.js"
+        "dist/hboMax.js"
       ],
       "css": [
         "dist/style.css"

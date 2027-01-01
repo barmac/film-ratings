@@ -1,6 +1,6 @@
 # film-ratings
 
-A web browser extension which displays FilmWeb ratings on HBO Go and Netflix.
+A web browser extension which displays FilmWeb ratings on HBO Max and Netflix.
 
 ## Installation
 

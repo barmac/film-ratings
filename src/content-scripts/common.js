@@ -83,6 +83,11 @@ function addRatingToDOM(item, rating) {
   const node = ratingTemplate.cloneNode();
   node.innerText = rating;
 
+  // the rating is positioned absolutely within the item
+  if (getComputedStyle(item).position === 'static') {
+    item.style.position = 'relative';
+  }
+
   item.appendChild(node);
   item.setAttribute('data-rating', rating);
 }

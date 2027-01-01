@@ -2,7 +2,7 @@
   "name": "film-ratings",
   "version": "0.2.0",
   "private": true,
-  "description": "A web browser extension which displays FilmWeb ratings on HBO Go and Netflix.",
+  "description": "A web browser extension which displays FilmWeb ratings on HBO Max and Netflix.",
   "type": "module",
   "engines": {
     "node": ">=22.22"
